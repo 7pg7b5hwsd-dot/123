@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SED AI - электронный документооборот</title>
+  <meta name="description" content="Демо-интерфейс СЭД с AI: документы, согласование, регистрация, ЭЦП, архив и администрирование.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>SED AI</strong>
+          <small>Документооборот</small>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a class="active" href="#dashboard">Панель</a>
+        <a href="#documents">Документы</a>
+        <a href="#workflow">Согласование</a>
+        <a href="#editor">Редактор</a>
+        <a href="#archive">Архив</a>
+        <a href="#admin">Админка</a>
+      </nav>
+
+      <div class="role-card">
+        <span>Текущая роль</span>
+        <strong id="currentRole">Director</strong>
+        <select id="roleSelect" aria-label="Выбор роли">
+          <option>SuperAdmin</option>
+          <option>Admin</option>
+          <option selected>Director</option>
+          <option>Manager</option>
+          <option>DepartmentHead</option>
+          <option>Engineer</option>
+          <option>User</option>
+          <option>Viewer</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Корпоративная СЭД с AI</p>
+          <h1>Документы, маршруты и подписи в одном рабочем окне</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Сменить тему">◐</button>
+          <button class="primary-button" type="button">+ Новый документ</button>
+        </div>
+      </header>
+
+      <section class="metric-grid" id="dashboard" aria-label="Ключевые показатели">
+        <article class="metric">
+          <span>Входящие</span>
+          <strong>148</strong>
+          <em>+12 за день</em>
+        </article>
+        <article class="metric">
+          <span>На согласовании</span>
+          <strong>36</strong>
+          <em>8 срочных</em>
+        </article>
+        <article class="metric">
+          <span>Просрочено</span>
+          <strong>5</strong>
+          <em>требует реакции</em>
+        </article>
+        <article class="metric">
+          <span>Подписано ЭЦП</span>
+          <strong>91%</strong>
+          <em>за текущий месяц</em>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel documents-panel" id="documents">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Реестр</p>
+              <h2>Документы</h2>
+            </div>
+            <input id="searchInput" type="search" placeholder="Поиск по номеру, автору, статусу">
+          </div>
+
+          <div class="filter-row" aria-label="Фильтры документов">
+            <button class="chip active" data-filter="all" type="button">Все</button>
+            <button class="chip" data-filter="approval" type="button">Согласование</button>
+            <button class="chip" data-filter="signed" type="button">Подписано</button>
+            <button class="chip" data-filter="overdue" type="button">Просрочено</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Номер</th>
+                  <th>Тип</th>
+                  <th>Автор</th>
+                  <th>Статус</th>
+                  <th>Срок</th>
+                </tr>
+              </thead>
+              <tbody id="documentRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel ai-panel" aria-label="AI помощник">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">AI</p>
+              <h2>Помощник</h2>
+            </div>
+            <span class="live-dot">online</span>
+          </div>
+          <div class="ai-card">
+            <span>Черновик ответа</span>
+            <p>AI подготовил деловой ответ на обращение, заполнил реквизиты и предложил маршрут согласования.</p>
+          </div>
+          <textarea id="aiPrompt" rows="5">Создать служебную записку о закупке оборудования для филиала KZ-ALM.</textarea>
+          <button class="primary-button full" id="generateBtn" type="button">Сгенерировать документ</button>
+          <div class="result-box" id="aiResult">Готов к генерации по шаблонам: письмо, приказ, акт, протокол, заявление.</div>
+        </aside>
+      </section>
+
+      <section class="flow-section" id="workflow">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Маршруты</p>
+            <h2>Согласование и контроль исполнения</h2>
+          </div>
+          <span class="registration">2026/KZ-ALM/PRK/000128</span>
+        </div>
+
+        <div class="flow">
+          <div class="step done"><b>Исполнитель</b><span>Черновик создан</span></div>
+          <div class="step done"><b>Начальник</b><span>Комментарий принят</span></div>
+          <div class="step active"><b>Директор</b><span>Ожидает подписи</span></div>
+          <div class="step"><b>ЭЦП</b><span>Проверка НУЦ РК</span></div>
+          <div class="step"><b>Архив</b><span>Хранение и поиск</span></div>
+        </div>
+      </section>
+
+      <section class="split-section">
+        <div class="panel editor-panel" id="editor">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Редактор</p>
+              <h2>Документ</h2>
+            </div>
+            <div class="toolbar" aria-label="Панель форматирования">
+              <button type="button">B</button>
+              <button type="button">I</button>
+              <button type="button">≡</button>
+              <button type="button">☷</button>
+            </div>
+          </div>
+          <div class="paper">
+            <strong>Служебная записка</strong>
+            <p>Прошу согласовать закупку оборудования для отдела эксплуатации. AI проверил стиль, исправил ошибки и подготовил приложения.</p>
+            <ul>
+              <li>Приоритет: высокий</li>
+              <li>Исполнитель: инженер отдела эксплуатации</li>
+              <li>Приложения: DOCX, XLSX, PDF</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel admin-panel" id="admin">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Администрирование</p>
+              <h2>Доступ и безопасность</h2>
+            </div>
+          </div>
+          <div class="admin-list">
+            <span>RBAC по филиалу, подразделению, роли и типу документа</span>
+            <span>JWT, refresh token, 2FA, audit log, rate limit</span>
+            <span>PostgreSQL, Prisma, S3/local storage, Docker</span>
+            <span>Email, Telegram и WebSocket уведомления</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-strip" id="archive">
+        <div>
+          <p class="eyebrow">Архив</p>
+          <h2>Полнотекстовый поиск, версии и автоматическое хранение завершенных документов</h2>
+        </div>
+        <button class="secondary-button" type="button">Открыть архив</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
